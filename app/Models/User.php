@@ -14,6 +14,8 @@ use Illuminate\Support\Carbon;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
 /**
  * @property int $id
@@ -52,5 +54,28 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function socialAccounts(): HasMany
     {
         return $this->hasMany(SocialAccount::class);
+    }
+
+    /**
+     * Keanggotaan sekolah pengguna ini (paling banyak satu).
+     */
+    public function schoolMember(): HasOne
+    {
+        return $this->hasOne(SchoolMember::class);
+    }
+
+    /**
+     * Sekolah tempat pengguna ini menjadi anggota (lewat keanggotaan).
+     */
+    public function school(): HasOneThrough
+    {
+        return $this->hasOneThrough(
+            School::class,
+            SchoolMember::class,
+            'user_id',   // kolom di school_members yang menunjuk ke users
+            'id',        // kolom di schools yang dituju
+            'id',        // kolom id di users
+            'school_id'  // kolom di school_members yang menunjuk ke schools
+        );
     }
 }
