@@ -20,6 +20,7 @@
     import { store } from '@/routes/login';
     import { request } from '@/routes/password';
     import PasskeyVerify from '@/components/PasskeyVerify.svelte';
+    import GoogleIcon from '@/components/GoogleIcon.svelte';
 
     let {
         status = '',
@@ -122,11 +123,12 @@
         <div class="h-px flex-1 bg-border"></div>
     </div>
 
-    <a
+        <a
         href="/auth/google"
-        class="inline-flex w-full items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"
+        class="inline-flex w-full items-center justify-center gap-3 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"
         data-test="google-login-button"
     >
+        <GoogleIcon class="size-4" />
         Masuk dengan Google
     </a>
 </div>
