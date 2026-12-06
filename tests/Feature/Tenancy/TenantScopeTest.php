@@ -74,9 +74,13 @@ class TenantScopeTest extends TestCase
 
     public function test_record_of_another_school_is_not_found(): void
     {
+        $noteA = $this->noteFor($this->schoolA, 'A');
         $noteB = $this->noteFor($this->schoolB, 'B');
 
-        $this->actingAsSchool($this->schoolA, function () use ($noteB) {
+        $this->actingAsSchool($this->schoolA, function () use ($noteA, $noteB) {
+            // Pembanding positif: data milik sendiri tetap ditemukan.
+            $this->assertNotNull(TenantNote::find($noteA->id));
+
             $this->assertNull(TenantNote::find($noteB->id));
 
             $this->expectException(ModelNotFoundException::class);
