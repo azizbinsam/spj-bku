@@ -24,9 +24,11 @@
     let {
         status = '',
         canResetPassword,
+        errors: pageErrors = {},
     }: {
         status?: string;
         canResetPassword: boolean;
+        errors?: Record<string, string>;
     } = $props();
 </script>
 
@@ -35,6 +37,15 @@
 {#if status}
     <div class="mb-4 text-center text-sm font-medium text-green-600">
         {status}
+    </div>
+{/if}
+
+{#if pageErrors.google}
+    <div
+        class="mb-4 text-center text-sm font-medium text-red-600"
+        data-test="google-login-error"
+    >
+        {pageErrors.google}
     </div>
 {/if}
 
@@ -103,3 +114,19 @@
         </div>
     {/snippet}
 </Form>
+
+<div class="mt-6 flex flex-col gap-4">
+    <div class="flex items-center gap-3 text-sm text-muted-foreground">
+        <div class="h-px flex-1 bg-border"></div>
+        <span>atau</span>
+        <div class="h-px flex-1 bg-border"></div>
+    </div>
+
+    <a
+        href="/auth/google"
+        class="inline-flex w-full items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"
+        data-test="google-login-button"
+    >
+        Masuk dengan Google
+    </a>
+</div>

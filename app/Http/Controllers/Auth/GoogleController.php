@@ -130,6 +130,6 @@ class GoogleController extends Controller
 
     private function fail(string $message): RedirectResponse
     {
-        return redirect()->route('login')->withErrors(['email' => $message]);
+        return redirect()->route('login')->withErrors(['google' => $message]);
     }
 }
