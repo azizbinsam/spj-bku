@@ -50,7 +50,24 @@
     </div>
 {/if}
 
-<PasskeyVerify />
+<!-- <PasskeyVerify /> -->
+
+<div class="mt-4 flex flex-col gap-6">
+        <a
+        href="/auth/google"
+        class="inline-flex w-full items-center justify-center gap-3 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"
+        data-test="google-login-button"
+    >
+        <GoogleIcon class="size-4" />
+        Masuk dengan Google
+    </a>
+
+    <div class="flex items-center gap-3 text-sm text-muted-foreground">
+        <div class="h-px flex-1 bg-border"></div>
+        <span>atau</span>
+        <div class="h-px flex-1 bg-border"></div>
+    </div>
+</div>
 
 <Form
     {...store.form()}
@@ -115,20 +132,3 @@
         </div>
     {/snippet}
 </Form>
-
-<div class="mt-6 flex flex-col gap-4">
-    <div class="flex items-center gap-3 text-sm text-muted-foreground">
-        <div class="h-px flex-1 bg-border"></div>
-        <span>atau</span>
-        <div class="h-px flex-1 bg-border"></div>
-    </div>
-
-        <a
-        href="/auth/google"
-        class="inline-flex w-full items-center justify-center gap-3 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"
-        data-test="google-login-button"
-    >
-        <GoogleIcon class="size-4" />
-        Masuk dengan Google
-    </a>
-</div>
