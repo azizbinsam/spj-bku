@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\AdminPermission;
+use App\Enums\SchoolRole;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
@@ -99,5 +100,20 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
             'id',        // kolom id di users
             'school_id'  // kolom di school_members yang menunjuk ke schools
         );
+    }
+
+    /**
+     * Peran pengguna di sekolahnya. Null jika tidak punya keanggotaan aktif atau
+     * nilai perannya tidak dikenal, sehingga semua kemampuan ditolak (gagal tertutup).
+     */
+    public function schoolRole(): ?SchoolRole
+    {
+        $member = $this->schoolMember;
+
+        if ($member === null || $member->status !== SchoolMember::STATUS_ACTIVE) {
+            return null;
+        }
+
+        return SchoolRole::tryFrom($member->role);
     }
 }

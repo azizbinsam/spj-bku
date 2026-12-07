@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SchoolMember extends Model
 {
+    public const STATUS_ACTIVE = 'active';
+
     protected $fillable = [
         'school_id',
         'user_id',
